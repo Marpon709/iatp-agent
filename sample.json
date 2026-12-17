@@ -1,0 +1,27 @@
+{
+  "foot": {
+    "totalCarbonG": 0,
+    "totalTravelMin": 54,
+    "totalDistanceKm": 4.2
+  },
+  "bike": {
+    "totalCarbonG": 0,
+    "totalTravelMin": 22,
+    "totalDistanceKm": 4.4
+  },
+  "bus": {
+    "totalCarbonG": 460,
+    "totalTravelMin": 14,
+    "totalDistanceKm": 5.5
+  },
+  "subway": {
+    "totalCarbonG": 540,
+    "totalTravelMin": 12,
+    "totalDistanceKm": 6.1
+  },
+  "drive": {
+    "totalCarbonG": 850,
+    "totalTravelMin": 7,
+    "totalDistanceKm": 4.9
+  }
+}

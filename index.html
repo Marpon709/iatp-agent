@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IATP Agent · 南京出行规划</title>
+<link rel="stylesheet" href="/static/vendor/maplibre-gl.css">
+<link rel="stylesheet" href="/static/app.css">
+<script defer src="/static/vendor/maplibre-gl.js"></script>
+<script type="module" src="/static/app.js"></script>
+</head>
+<body data-mode="{{mode}}">
+<header class="topbar">
+  <div class="identity">
+    <span class="brand-mark" aria-hidden="true">↗</span>
+    <div><p class="brand">IATP AGENT</p><h1>南京出行规划</h1></div>
+  </div>
+  <p class="flags">{{flags}}</p>
+</header>
+<main class="workspace">
+  <aside class="panel interaction" aria-label="智能交互">
+    <section class="stops" aria-labelledby="stops-title">
+      <div class="section-head"><h2 id="stops-title">行程地点</h2><button type="button" id="restore" class="text-button">恢复通勤样例</button></div>
+      <ul class="stop-list">
+        <li><span class="stop-symbol origin" aria-hidden="true">A</span><div><strong>出发地</strong><p id="origin-value"></p></div><button type="button" id="pick-origin">选出发地</button><button type="button" id="clear-origin" class="text-button" aria-label="清除出发地">清除</button></li>
+        <li><span class="stop-symbol destination" aria-hidden="true">B</span><div><strong>目的地</strong><p id="destination-value"></p></div><button type="button" id="pick-destination">选目的地</button><button type="button" id="clear-destination" class="text-button" aria-label="清除目的地">清除</button></li>
+      </ul>
+      <p id="point-hint" class="muted" role="status"></p>
+      <div id="spatial-params" hidden>
+        <div class="params">
+          <label>出发<input id="departure" type="time"></label>
+          <label>最晚到达<input id="arrival" type="time"></label>
+          <label>方式<select id="spatial-mode"><option value="">请选择</option><option value="foot">步行</option><option value="bike">骑行</option><option value="bus">公交</option><option value="subway">地铁</option><option value="drive">驾车</option></select></label>
+          <label>设施<select id="category"><option value="">请选择</option><option value="supermarket">超市</option><option value="shopping_mall">商场</option><option value="convenience">便利店</option><option value="bookstore">书店</option><option value="fast_food">快餐</option><option value="hotpot">火锅</option><option value="chinese_cuisine">中餐</option><option value="bbq">烧烤</option><option value="hospital">医院</option><option value="bank">银行</option><option value="pharmacy">药店</option><option value="florist">花店</option><option value="hotel">酒店</option><option value="park">公园</option><option value="cinema">电影院</option><option value="amusement_park">游乐场</option><option value="bar">酒吧</option></select></label>
+          <label>停留（分钟）<input id="stay-min" type="number" min="1" max="240" step="any"></label>
+          <label>本段碳预算（克）<input id="spatial-limit" type="number" min="0" step="any"></label>
+        </div>
+        <div class="chips">
+          <button type="button" data-goal="analyze_space">计算活动空间</button>
+          <button type="button" data-goal="recommend_activity">复核并推荐</button>
+          <button type="button" data-goal="direct_route">计算直达路线</button>
+        </div>
+      </div>
+    </section>
+    <section class="conversation" aria-labelledby="dialog-title">
+      <div class="section-head"><h2 id="dialog-title">出行助手</h2><button type="button" id="reset" class="text-button">清空会话</button></div>
+      <div id="log" role="log" aria-label="对话消息" tabindex="0"></div>
+      <div class="chips" id="chips" aria-label="推荐问题"></div>
+      <form class="composer"><input required maxlength="500" aria-label="出行需求" placeholder="输入交通方式或全天碳预算"><button type="submit">发送</button></form>
+      <p id="status" class="muted" role="status">等待输入</p>
+    </section>
+    <section class="results" aria-labelledby="compare-title">
+      <div class="section-head"><h2 id="compare-title">交通方式比较</h2></div>
+      <p class="muted" id="budget">提交规划需求后显示本轮结果。</p>
+      <div class="table-wrap"><table hidden aria-label="本轮评估的交通方式">
+        <thead><tr><th>方式</th><th>往返</th><th>距离</th><th>碳排放</th><th>预算</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p id="result-source" class="muted"></p>
+      <div id="spatial-result" hidden></div>
+    </section>
+    <details class="execution"><summary>本轮执行记录</summary>
+      <p class="muted" id="trace-hint">请求完成后显示实际节点和工具调用。</p>
+      <ol id="trace" hidden></ol>
+    </details>
+  </aside>
+  <section class="panel map-panel" aria-labelledby="map-title">
+    <header class="map-head">
+      <div><h2 id="map-title">南京 GIS 地图</h2><p class="muted" id="map-source">正在加载底图</p></div>
+      <button type="button" id="space-sample" disabled>活动空间样例</button>
+    </header>
+    <div id="map" aria-label="南京交互地图"></div>
+    <footer class="map-footer">
+      <div id="route-modes" class="chips" aria-label="预计算路线交通方式"></div>
+      <p id="map-caption" aria-live="polite">正在加载固定通勤路线</p>
+    </footer>
+  </section>
+</main>
+</body>
+</html>
